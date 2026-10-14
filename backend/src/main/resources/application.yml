@@ -1,0 +1,25 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  application:
+    name: engenho-log-intelligence-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/logintelligence}
+    username: ${DATABASE_USER:logintelligence}
+    password: ${DATABASE_PASSWORD:local-only-change-me}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  jackson:
+    default-property-inclusion: non_null
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+logging:
+  level:
+    root: INFO
+    com.engenhosoftware.logintelligence: INFO
+
